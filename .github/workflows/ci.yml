@@ -1,0 +1,64 @@
+# What it does: Verifies the CLI on every supported operating system and Node.js line.
+# Where used: Pull requests, default-branch pushes, and manual GitHub Actions runs.
+# Connections: package-lock.json and the test/privacy scripts declared in package.json.
+# Tables: None.
+# Date: 2026-07-26.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Node.js ${{ matrix.node-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+        node-version:
+          - "22"
+          - "24"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          # Por que: no pull request, auditamos o commit real em vez do merge temporário criado pelo GitHub.
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          # Por que: a verificação de privacidade precisa alcançar todo o histórico publicado.
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install from lockfile
+        run: npm ci
+
+      - name: Check JavaScript syntax when available
+        run: npm run check --if-present
+
+      - name: Run tests
+        run: npm test
+
+      - name: Run privacy checks when available
+        run: npm run privacy --if-present

@@ -1,0 +1,55 @@
+{
+  "name": "agent-skills-sync",
+  "version": "0.1.0",
+  "description": "Safely synchronize portable agent skills across local AI coding agents.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./agents": "./src/agents.js",
+    "./config": "./src/config.js",
+    "./hash": "./src/hash.js",
+    "./paths": "./src/path-safety.js",
+    "./planner": "./src/planner.js",
+    "./onboarding": "./src/onboarding.js",
+    "./sources": "./src/sources.js"
+  },
+  "bin": {
+    "agent-skills-sync": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "skills",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "README.md",
+    "README.pt-BR.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs",
+    "privacy": "node scripts/privacy-scan.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "agents",
+    "skills",
+    "sync",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcolinoffls/agent-skills-sync.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marcolinoffls/agent-skills-sync/issues"
+  },
+  "homepage": "https://github.com/marcolinoffls/agent-skills-sync#readme",
+  "license": "MIT"
+}

@@ -1,0 +1,18 @@
+# What it does: Proposes routine updates for npm metadata and GitHub Actions.
+# Where used: GitHub Dependabot.
+# Connections: package-lock.json and .github/workflows/*.yml.
+# Tables: None.
+# Date: 2026-07-26.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5

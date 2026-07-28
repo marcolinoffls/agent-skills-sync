@@ -1,0 +1,9 @@
+# O que faz: Expõe metadados curtos de interface para a skill de onboarding.
+# Onde usa: Interfaces de agentes que entendem metadados de skills OpenAI.
+# Conexões: ../SKILL.md.
+# Tabelas: Não aplicável.
+# Data: 27/07/2026.
+interface:
+  display_name: "Agent Skills Sync Onboarding"
+  short_description: "Configure skill sync safely after cloning"
+  default_prompt: "Use $agent-skills-sync-onboarding to configure this repository safely, detect local agents, and show the synchronization plan before applying changes."

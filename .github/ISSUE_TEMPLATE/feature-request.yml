@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest a focused, non-sensitive improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user problem first. Please do not include private paths, credentials, or
+        proprietary skill content.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is difficult or unsafe today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Explain the smallest change that would solve the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: safety
+    attributes:
+      label: Preview and ownership impact
+      description: How should plan, sync, and ownership-manifest behavior remain safe?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This proposal preserves explicit synchronization and preview-first behavior.
+          required: true
+        - label: I used only synthetic examples and public information.
+          required: true

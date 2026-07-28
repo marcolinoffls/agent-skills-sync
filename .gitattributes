@@ -1,0 +1,15 @@
+# Keep public text files deterministic across Windows, Linux, and macOS.
+* text=auto eol=lf
+
+# Preserve Windows-native line endings when these launcher types are added.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Never alter binary payloads.
+*.gif binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary

@@ -22,6 +22,7 @@ const EMBEDDED_SKILL_PATH = fileURLToPath(new URL("../skills/agent-skills-sync-o
 const SUPPORTED_FORMATS = new Set(["prompt", "markdown", "json"]);
 
 const ONBOARDING_STEPS = [
+  "If the framework was just installed and global onboarding is not active, ask whether the user wants to activate it. Installation alone is never approval; show onboarding plan and obtain approval before onboarding apply --yes.",
   "If the repository skill is available, read skills/agent-skills-sync-onboarding/SKILL.md before changing configuration; otherwise follow this self-contained workflow.",
   "Confirm the local source path, source type, requested prefix, and destination scope with the user.",
   "Run doctor --json to report every detected and unavailable agent; initialize metadata first only when needed.",

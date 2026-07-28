@@ -43,13 +43,13 @@ The CLI uses ECMAScript modules and has zero runtime dependencies.
 From the npm registry after the package is published:
 
 ```console
-npm install --global agent-skills-sync
+npm install --global --foreground-scripts agent-skills-sync
 ```
 
 Directly from this GitHub repository (available as soon as the repository is public):
 
 ```console
-npm install --global github:marcolinoffls/agent-skills-sync
+npm install --global --foreground-scripts github:marcolinoffls/agent-skills-sync
 ```
 
 You can also use the npm package without keeping a global installation:
@@ -59,7 +59,11 @@ npx --yes agent-skills-sync doctor
 ```
 
 Every installation method only makes the CLI available. None of them runs `init`, `update`, or
-`sync` for you.
+`sync` for you. npm also prints a passive agent handoff: an agent that performed the installation
+must read the bundled onboarding guidance and ask whether the user wants global onboarding. The
+message never scans agents, writes metadata, or activates onboarding by itself. The
+`--foreground-scripts` flag is required because npm otherwise hides lifecycle output. If that
+output is unavailable, run `agent-skills-sync onboarding --format prompt` after installation.
 
 ## Agent-assisted onboarding
 

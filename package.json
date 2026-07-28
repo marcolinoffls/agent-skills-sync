@@ -30,6 +30,7 @@
     "LICENSE"
   ],
   "scripts": {
+    "postinstall": "node ./src/install-handoff.js",
     "test": "node --test",
     "check": "node scripts/check.mjs",
     "privacy": "node scripts/privacy-scan.mjs"
